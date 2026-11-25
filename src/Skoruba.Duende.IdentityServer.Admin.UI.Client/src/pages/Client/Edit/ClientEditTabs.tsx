@@ -25,7 +25,7 @@ import ResourcesTab from "./Tabs/ResourcesTab";
 import SecretsTab from "./Tabs/SecretsTab";
 import UrlsTab from "./Tabs/UrlsTab";
 import { ClientCloneUrl } from "@/routing/Urls";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 type ClientEditTabsProps = {
   onClientDelete: () => void;
@@ -107,13 +107,13 @@ const ClientEditTabsContent = ({ onClientDelete }: ClientEditTabsProps) => {
           <ShowAllSettingsToggle />
 
           <Button variant="outline" className="ms-1 me-1" asChild>
-            <a
-              href={ClientCloneUrl.replace(":clientId", clientId!)}
+            <Link
+              to={ClientCloneUrl.replace(":clientId", clientId!)}
               target="_blank"
             >
               <Copy className="mr-2 h-4 w-4" />
               {t("Client.Tabs.CloneClient")}
-            </a>
+            </Link>
           </Button>
           <Button variant="destructive" onClick={onClientDelete} type="button">
             <Trash2 className="mr-2 h-4 w-4" />
