@@ -23,6 +23,7 @@ namespace Skoruba.Duende.IdentityServer.Admin.BusinessLogic.Mappers
         public static partial ClientSecretsDto ToClientSecretsDto(ClientSecret source);
 
         [MapProperty(nameof(ClientSecretsDto.ClientSecretId), nameof(ClientSecret.Id))]
+        [MapperIgnoreTarget(nameof(ClientSecret.Created))]
         public static partial ClientSecret ToClientSecret(ClientSecretsDto source);
 
         public static partial ClientSecretDto ToClientSecretDto(ClientSecret source);

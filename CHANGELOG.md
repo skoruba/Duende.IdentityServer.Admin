@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Secrets added to a client or an API resource in the Admin UI or through the Admin API are stored with the current time as `Created` instead of `0001-01-01`: the add-secret DTOs never carry `Created`, so the DTO-to-entity mappers copied `default(DateTime)` onto the entity and overwrote its `DateTime.UtcNow` initializer
+
 ## [3.3.1] - 2026-11-21
 
 ### Upgrading
