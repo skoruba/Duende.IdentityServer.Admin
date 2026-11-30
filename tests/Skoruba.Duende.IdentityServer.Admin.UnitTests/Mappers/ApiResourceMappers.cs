@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Jan Škoruba. All Rights Reserved.
 // Licensed under the Apache License, Version 2.0.
 
+using System;
 using System.Linq;
 using Duende.IdentityServer.EntityFramework.Entities;
 using FluentAssertions;
@@ -155,6 +156,21 @@ namespace Skoruba.Duende.IdentityServer.Admin.UnitTests.Mappers
 					.Excluding(o => o.Id));
 
 			apiSecret.Id.Should().Be(apiSecretsDto.ApiSecretId);
+		}
+
+		[Fact]
+		public void CanMapApiSecretToEntityWithCreatedSetToCurrentTime()
+		{
+			//Generate DTO
+			var apiSecretsDto = ApiResourceDtoMock.GenerateRandomApiSecret(1, 1);
+			apiSecretsDto.Created = default;
+
+			//Try map to entity
+			var apiSecret = apiSecretsDto.ToEntity();
+
+			apiSecret.Should().NotBeNull();
+
+			apiSecret.Created.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
 		}
 
 		[Fact]

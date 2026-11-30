@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Jan Škoruba. All Rights Reserved.
 // Licensed under the Apache License, Version 2.0.
 
+using System;
 using System.Linq;
 using Duende.IdentityServer.EntityFramework.Entities;
 using FluentAssertions;
@@ -179,6 +180,20 @@ namespace Skoruba.Duende.IdentityServer.Admin.UnitTests.Mappers
                 options.Excluding(o => o.Id)
 	                .Excluding(o => o.Created)
 					.Excluding(o => o.Client));
+        }
+
+        [Fact]
+        public void CanMapClientSecretToEntityWithCreatedSetToCurrentTime()
+        {
+            var clientSecretsDto = ClientDtoMock.GenerateRandomClientSecret(0, 0);
+            clientSecretsDto.Created = default;
+
+            var clientSecret = clientSecretsDto.ToEntity();
+
+            //Assert
+            clientSecret.Should().NotBeNull();
+
+            clientSecret.Created.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         }
 
         [Fact]

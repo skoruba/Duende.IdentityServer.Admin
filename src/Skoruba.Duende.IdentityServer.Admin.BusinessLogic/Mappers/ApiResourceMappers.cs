@@ -21,6 +21,7 @@ namespace Skoruba.Duende.IdentityServer.Admin.BusinessLogic.Mappers
         public static partial ApiSecretsDto ToApiSecretsDto(ApiResourceSecret source);
 
         [MapProperty(nameof(ApiSecretsDto.ApiSecretId), nameof(ApiResourceSecret.Id))]
+        [MapperIgnoreTarget(nameof(ApiResourceSecret.Created))]
         public static partial ApiResourceSecret ToApiResourceSecret(ApiSecretsDto source);
 
         public static partial ApiSecretDto ToApiSecretDto(ApiResourceSecret source);
