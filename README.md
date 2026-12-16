@@ -40,13 +40,6 @@ configuration health, auditing, and security from one modern interface.
 >
 > ## Version 3.3.2 is here 🚀
 >
-> 🔒 **Version 3.3.2** updates **ASP.NET Core and EF Core to 10.0.16**, the .NET security release of
-> 2026-12-10, and the npm packages of the Admin UI. If you run 3.3.1 or older, upgrading is
-> recommended.
->
-> The client form offers the `implicit` and `password` grant types again, marked as **Deprecated**,
-> and the fix descriptions of the configuration rules lead to the tabs the Admin UI has.
->
 > **Version 3.3** adds [**custom configuration rules**](#-custom-configuration-rules) registered
 > from your own code, an [**Error Logs**](#error-logs-in-the-admin-ui) page with the warnings and
 > errors of the STS, and **Used By** for API scopes and identity resources. The STS and the Admin API
