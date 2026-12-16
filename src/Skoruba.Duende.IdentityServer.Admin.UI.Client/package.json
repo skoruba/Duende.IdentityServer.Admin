@@ -1,7 +1,7 @@
 {
   "name": "skoruba-duende-identityserver-admin",
   "private": true,
-  "version": "3.3.1",
+  "version": "3.3.2",
   "description": "Skoruba Duende IdentityServer Admin UI",
   "author": "Jan Skoruba <jan@skoruba.com>",
   "license": "Apache-2.0",
@@ -57,7 +57,7 @@
     "react-dom": "19.3.0",
     "react-hook-form": "7.91.0",
     "react-i18next": "15.1.1",
-    "react-router-dom": "7.18.2",
+    "react-router-dom": "7.18.8",
     "recharts": "^2.13.3",
     "tailwind-merge": "2.5.4",
     "tailwindcss-animate": "1.0.7",
