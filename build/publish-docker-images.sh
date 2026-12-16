@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Stop at the first failed command: a failed build must not be followed by the next push
+set -euo pipefail
+
 # --admin-with-api-only builds just the images a single-container deployment needs (admin-with-api and STS), e.g. for testing on DO
 admin_with_api_only=false
 args=()
@@ -11,7 +14,7 @@ for arg in "$@"; do
 done
 
 # Ensure a version is provided
-if [ -z "${args[0]}" ]; then
+if [ -z "${args[0]:-}" ]; then
   echo "Usage: $0 <version> [platforms] [--admin-with-api-only]"
   exit 1
 fi

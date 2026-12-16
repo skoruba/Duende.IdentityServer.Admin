@@ -1,11 +1,19 @@
 # Changelog
 
-## [3.3.2] - Unreleased
+## [3.3.2] - 2026-12-16
 
 ### Upgrading
 
 - New EF migration `ConfigurationRuleFixDescriptions` (SQL Server, PostgreSQL) updates the fix descriptions of the built-in configuration rules. It changes a row only while it holds the old default text, under any Id, so a fix description edited in the Admin UI stays as it is
 - A project created from the template keeps the migrations in its own `Admin.EntityFramework.SqlServer` and `Admin.EntityFramework.PostgreSQL` projects: copy `ConfigurationRuleFixDescriptions`, its `Designer` file and the model snapshot from a project created from the 3.3.2 template and adjust the namespace. The seeded rules are part of the model, so without the migration EF Core reports pending model changes and `DatabaseMigrationsConfiguration:ApplyDatabaseMigrations` stops the start of the Admin API
+- Update the .NET runtime of the hosts to 10.0.16 as well: what belongs to the ASP.NET Core shared framework is fixed by the runtime, not by the NuGet packages. The Docker images are built from `mcr.microsoft.com/dotnet/aspnet:10.0` and pick it up when they are built again
+
+### Security
+
+- ASP.NET Core and EF Core 10.0.16, the packages of the .NET security release of 2026-12-10. It fixes two denial of service advisories for ASP.NET Core Identity: costly Unicode normalization that needs no sign-in ([GHSA-fq9x-gv3c-8fxr](https://github.com/advisories/GHSA-fq9x-gv3c-8fxr), high) and the processing of passkey attestations and assertions ([GHSA-47j5-f64q-w7xc](https://github.com/advisories/GHSA-47j5-f64q-w7xc), moderate)
+- `Microsoft.Bcl.Cryptography` resolves to 10.0.16 instead of the vulnerable 10.0.2: a denial of service when crafted JSON or CBOR input is validated ([GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), high). Duende IdentityServer 8.0.11 asks for 10.0.2 through `Microsoft.IdentityModel.Tokens`, so `Admin.EntityFramework` and `Admin.EntityFramework.Admin.Storage` name 10.0.16 explicitly
+- Admin UI: `react-router-dom` 7.18.8 instead of 7.18.2, which has six advisories for React Router, among them a ReDoS in the route matching ([GHSA-x8j4-g9rr-8j87](https://github.com/advisories/GHSA-x8j4-g9rr-8j87)) and an open redirect in `redirect()` ([GHSA-7m2v-44vx-v55w](https://github.com/advisories/GHSA-7m2v-44vx-v55w))
+- Build tooling of the Admin UI and of the STS, none of which is in what the browser gets: `vite` 6.4.6 (remote code execution on a development server that is exposed to the network), `cross-spawn`, `minimatch`, `semver` and `glob`
 
 ### Changed
 
